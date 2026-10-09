@@ -33,8 +33,13 @@ namespace MockviewAI.Migrations
                     b.Property<string>("AvatarUrl")
                         .HasColumnType("longtext");
 
+                    b.Property<DateTime?>("ConsentAt")
+                        .HasPrecision(3)
+                        .HasColumnType("datetime(3)");
+
                     b.Property<DateTime>("CreateAt")
-                        .HasColumnType("datetime(6)");
+                        .HasPrecision(3)
+                        .HasColumnType("datetime(3)");
 
                     b.Property<DateTime?>("DateOfBirth")
                         .HasColumnType("datetime(6)");
@@ -44,10 +49,25 @@ namespace MockviewAI.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("varchar(255)");
 
+                    b.Property<string>("ExperienceLevel")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
                     b.Property<string>("FirstName")
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
+
+                    b.Property<string>("GraduationStatus")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<bool>("IsOnboardingCompleted")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("LastLoginAt")
+                        .HasPrecision(3)
+                        .HasColumnType("datetime(3)");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -82,7 +102,8 @@ namespace MockviewAI.Migrations
                         .HasColumnType("varchar(100)");
 
                     b.Property<DateTime?>("UpdateAt")
-                        .HasColumnType("datetime(6)");
+                        .HasPrecision(3)
+                        .HasColumnType("datetime(3)");
 
                     b.HasKey("Id");
 
