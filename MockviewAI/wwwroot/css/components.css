@@ -1045,29 +1045,27 @@ body.public-layout {
             gap: 8px;
         }
 
-/* Điện thoại: các liên kết xuống hàng dưới, cuộn ngang được */
-@media (max-width: 960px) {
+/* Màn hẹp (chia đôi màn hình, máy tính bảng): liên kết xuống hàng dưới.
+   1080px = bề rộng tối thiểu để logo + 4 liên kết + 3 nút nằm vừa một hàng */
+@media (max-width: 1080px) {
     .public-nav__inner {
+        min-height: 0;
         flex-wrap: wrap;
         gap: 0 12px;
-        padding: 0 16px;
+        padding: 10px 16px 0;
     }
 
     .public-nav__links {
         order: 3;
         flex-basis: 100%;
         flex-wrap: wrap;
+        margin-top: 8px;
         padding-bottom: 10px;
     }
 }
 
 /* Điện thoại: nhãn ngắn, nút gọn không icon, 4 mục chia đều một hàng, không phải vuốt ngang */
 @media (max-width: 640px) {
-    .public-nav__inner {
-        min-height: 0;
-        padding-top: 10px;
-    }
-
     .public-nav__brand {
         font-size: 18px;
     }
@@ -1087,10 +1085,6 @@ body.public-layout {
             padding: 0 14px;
             font-size: 13px;
         }
-
-    .public-nav__links {
-        margin-top: 8px;
-    }
 
     .public-nav__links {
         justify-content: space-between;
