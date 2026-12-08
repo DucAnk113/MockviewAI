@@ -1,0 +1,47 @@
+@*
+    [PUBLIC] Thanh điều hướng các trang công khai: Giới thiệu (/), Về chúng tôi, Điều khoản, Quyền riêng tư.
+    - View đặt ViewData["PublicNav"] = "landing" | "about" | "terms" | "privacy" để tô mục đang xem.
+*@
+@{
+    var current = ViewData["PublicNav"] as string;
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+
+    var links = new[]
+    {
+        (Key: "landing", Text: "Giới thiệu", Short: "Giới thiệu", Href: "/"),
+        (Key: "about", Text: "Về chúng tôi", Short: "Về nhóm", Href: Url.Action("About", "Home")),
+        (Key: "terms", Text: "Điều khoản", Short: "Điều khoản", Href: Url.Action("Terms", "Home")),
+        (Key: "privacy", Text: "Quyền riêng tư", Short: "Riêng tư", Href: Url.Action("Privacy", "Home"))
+    };
+}
+<a class="public-skip" href="#noi-dung">Bỏ qua thanh điều hướng</a>
+<header class="public-nav">
+    <div class="public-nav__inner">
+        <a class="public-nav__brand" href="/" aria-label="MockviewAI - Trang giới thiệu">Mockview<span>AI</span></a>
+        <nav class="public-nav__links" aria-label="Trang công khai">
+            @foreach (var link in links)
+            {
+                var isCurrent = link.Key == current;
+                <a class="public-nav__link@(isCurrent ? " is-current" : "")" href="@link.Href" aria-current="@(isCurrent ? "page" : null)" aria-label="@link.Text"><span class="public-nav__full">@link.Text</span><span class="public-nav__short">@link.Short</span></a>
+            }
+        </nav>
+        <div class="public-nav__actions">
+            <partial name="Partials/_ThemeToggle" />
+            @if (isSignedIn)
+            {
+                <a class="button button--primary button--icon button--small" asp-controller="Home" asp-action="Index" aria-label="Vào trang chủ">
+                    <span class="button__icon" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                    <span class="public-nav__full">Vào trang chủ</span><span class="public-nav__short">Trang chủ</span>
+                </a>
+            }
+            else
+            {
+                <a class="button button--secondary button--small public-nav__login" asp-controller="Auth" asp-action="Login">Đăng nhập</a>
+                <a class="button button--primary button--icon button--small" asp-controller="Auth" asp-action="Register" aria-label="Tạo tài khoản">
+                    <span class="button__icon" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                    <span class="public-nav__full">Tạo tài khoản</span><span class="public-nav__short">Đăng ký</span>
+                </a>
+            }
+        </div>
+    </div>
+</header>

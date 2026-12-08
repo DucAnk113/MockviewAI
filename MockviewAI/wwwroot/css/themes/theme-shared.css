@@ -712,12 +712,6 @@
 /* #endregion */
 
 /* #region Trang pháp lý (Điều khoản, Quyền riêng tư) */
-.legal-guestbar {
-    border-bottom-color: var(--color-border);
-    background: var(--color-surface);
-}
-
-.legal-guestbar__brand,
 .legal-toc__title,
 .legal-toc__toggle,
 .legal-section__title,
@@ -728,10 +722,9 @@
     color: var(--color-text);
 }
 
-.legal-guestbar__brand span span,
-    .legal-link {
-        color: var(--color-primary);
-    }
+.legal-link {
+    color: var(--color-primary);
+}
 
 .legal-progress__bar {
     background: var(--color-button-main);
@@ -2332,6 +2325,342 @@
 /* #region Ô chọn (select) */
 .form-select::after {
     border-color: var(--color-muted);
+}
+/* #endregion */
+
+/* #region Thanh điều hướng trang công khai */
+.public-skip {
+    background: var(--color-button-main);
+    color: var(--color-button-main-text);
+}
+
+.public-nav {
+    border-bottom-color: var(--color-nav-border);
+    background: var(--color-nav);
+}
+
+.public-nav__brand {
+    color: var(--color-text);
+}
+
+    .public-nav__brand span {
+        color: var(--color-info);
+    }
+
+.public-nav__link {
+    color: var(--color-muted);
+}
+
+    .public-nav__link:hover {
+        color: var(--color-text);
+    }
+
+    .public-nav__link.is-current {
+        background: var(--color-button-soft);
+        color: var(--color-button-soft-text);
+    }
+
+    .public-nav__link:focus-visible {
+        outline: 3px solid var(--color-info);
+        outline-offset: 2px;
+    }
+
+/* Nút nhạt ở trang công khai có gờ 3px giống nút chính, để cả hàng nút cao bằng nhau */
+.public-nav__actions .theme-toggle,
+.public-nav__actions .button--secondary,
+.landing-cta__box .button--secondary {
+    border-color: transparent;
+    box-shadow: 0 3px 0 var(--color-button-soft-edge);
+}
+
+    .public-nav__actions .theme-toggle:active,
+    .public-nav__actions .button--secondary:active,
+    .landing-cta__box .button--secondary:active {
+        box-shadow: none;
+        transform: translateY(3px);
+    }
+/* #endregion */
+
+/* #region Trang giới thiệu (Landing) */
+.landing-card,
+.landing-demo {
+    border-color: var(--color-card-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.landing-hero__lead,
+.landing-section__head p,
+.landing-step p,
+.landing-person p,
+.landing-mode li,
+.landing-panel p,
+.landing-labels__row dd,
+.landing-faq__item p,
+.landing-faq__item summary::after,
+.landing-turn__who,
+.landing-comment {
+    color: var(--color-muted);
+}
+
+.landing-hero {
+    background: var(--color-tile-practice);
+}
+
+.landing-facts li {
+    background: var(--color-surface);
+}
+
+.landing-facts strong,
+.landing-mode li i {
+    color: var(--color-primary);
+}
+
+.landing-mode--live li i {
+    color: var(--color-info);
+}
+
+.landing-bubble {
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+}
+
+.landing-turn--you .landing-bubble {
+    background: var(--color-button-soft);
+}
+
+.landing-avatar--you,
+.landing-step__number {
+    background: var(--color-button-main);
+    color: var(--color-button-main-text);
+}
+
+.landing-step__number {
+    box-shadow: 0 3px 0 var(--color-button-main-edge);
+}
+
+.landing-avatar--linh,
+.landing-avatar--nam,
+.landing-avatar--an,
+.landing-label {
+    color: var(--color-surface);
+}
+
+.landing-avatar--linh {
+    background: var(--color-persona-linh);
+}
+
+.landing-avatar--nam {
+    background: var(--color-persona-nam);
+}
+
+.landing-avatar--an {
+    background: var(--color-persona-an);
+}
+
+.landing-person--linh {
+    border-top-color: var(--color-persona-linh);
+}
+
+.landing-person--nam {
+    border-top-color: var(--color-persona-nam);
+}
+
+.landing-person--an {
+    border-top-color: var(--color-persona-an);
+}
+
+.landing-person--linh .landing-person__role {
+    color: var(--color-persona-linh);
+}
+
+.landing-person--nam .landing-person__role {
+    color: var(--color-persona-nam);
+}
+
+.landing-person--an .landing-person__role {
+    color: var(--color-persona-an);
+}
+
+.landing-person p.landing-person__sample {
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+}
+
+.landing-fix {
+    background: var(--color-warning-soft);
+    color: var(--color-warning);
+}
+
+    .landing-fix s {
+        color: var(--color-subtle);
+    }
+
+.landing-fix-note {
+    color: var(--color-button-soft-text);
+}
+
+.landing-comment {
+    border-color: var(--color-border);
+}
+
+    .landing-comment strong {
+        color: var(--color-text);
+    }
+
+.landing-followup,
+.landing-panel .landing-note {
+    background: var(--color-info-soft);
+    color: var(--color-info);
+}
+
+.landing-steps::before {
+    border-top-color: var(--color-border);
+}
+
+.landing-mode__tag {
+    background: var(--color-button-soft);
+    color: var(--color-button-soft-text);
+}
+
+.landing-mode--live .landing-mode__tag,
+.landing-split__delivery {
+    background: var(--color-button-alt);
+    color: var(--color-button-alt-text);
+}
+
+.landing-split__content {
+    background: var(--color-button-main);
+    color: var(--color-button-main-text);
+}
+
+.landing-label--correct {
+    background: var(--color-verdict-correct);
+}
+
+.landing-label--partial {
+    background: var(--color-verdict-partial);
+}
+
+.landing-label--special {
+    background: var(--color-verdict-special);
+}
+
+.landing-label--wrong {
+    background: var(--color-verdict-wrong);
+}
+
+.landing-cta__box {
+    background: var(--color-tile-practice);
+}
+
+    /* Nền nút phụ bán trong suốt, đặt trên nền gradient sẽ bị loang: dùng nền đặc */
+    .landing-cta__box .button--secondary {
+        background: var(--color-surface);
+    }
+
+        .landing-cta__box .button--secondary:hover {
+            background: var(--color-button-soft-hover);
+        }
+/* #endregion */
+
+/* #region Về chúng tôi (About) */
+.about-card {
+    border-color: var(--color-card-border);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.about-hero {
+    background: var(--color-tile-practice);
+}
+
+.about-hero__lead,
+.about-section__head p,
+.about-legend,
+.about-finding__meter small,
+.about-finding__feature,
+.about-note,
+.about-stat span,
+.about-table th,
+.about-panel p,
+.about-contact small,
+.about-facts dt {
+    color: var(--color-muted);
+}
+
+.about-finding__statement,
+.about-finding__feature strong,
+.about-table__solution,
+.about-contact {
+    color: var(--color-text);
+}
+
+.about-facts div {
+    background: var(--color-surface);
+}
+
+.about-respondents__part--final-year,
+.about-finding__bar span {
+    background: var(--color-button-main);
+}
+
+.about-respondents__part--graduate {
+    background: var(--color-button-alt);
+}
+
+.about-respondents__part--working {
+    background: var(--color-persona-an);
+}
+
+.about-finding__bar,
+.about-contact {
+    background: var(--color-surface-soft);
+}
+
+.about-finding__arrow {
+    background: var(--color-button-soft);
+    color: var(--color-button-soft-text);
+}
+
+.about-stat strong {
+    color: var(--color-primary);
+}
+
+.about-table th,
+.about-stack li {
+    border-color: var(--color-border);
+}
+
+.about-table td {
+    border-bottom-color: var(--color-border);
+}
+
+.about-member__avatar {
+    background: var(--color-surface-soft);
+}
+
+.about-member__role {
+    background: var(--color-surface-soft);
+    color: var(--color-muted);
+}
+
+    .about-member__role.is-leader {
+        background: var(--color-button-soft);
+        color: var(--color-button-soft-text);
+    }
+
+.about-member a {
+    color: var(--color-info);
+}
+
+.about-contact:hover {
+    background: var(--color-button-soft);
+}
+
+.about-contact__icon {
+    background: var(--color-surface);
+    color: var(--color-primary);
 }
 /* #endregion */
 

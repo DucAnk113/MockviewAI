@@ -88,6 +88,7 @@
     --color-button-info-hover: rgba(90, 178, 246, .24);
     --color-button-info-text: #9ccdf7;
     --shadow-button-soft: none;
+    --color-button-soft-edge: #0b2a2b;
 
     /* Chữ / viền trên nền gradient */
     --color-on-gradient: #e6edf6;

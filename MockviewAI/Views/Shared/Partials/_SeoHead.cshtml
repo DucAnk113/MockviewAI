@@ -1,0 +1,102 @@
+@using System.Text.Json
+@using Microsoft.Extensions.Options
+@using MockviewAI.Models.Seo
+@using MockviewAI.Services.About
+@model MockviewAI.Models.ViewModels.SeoMetaViewModel
+@inject IOptions<SeoOptions> SeoOptionsAccessor
+@*
+    [SEO] Thẻ title, mô tả, canonical, Open Graph / Twitter và JSON-LD cho trang công khai.
+    Đặt trong head, thay cho thẻ title riêng của view. Trang riêng tư không dùng partial này
+    (SeoExtensions.UseSeoRobotsHeader đã gắn noindex).
+*@
+@{
+    var seo = SeoOptionsAccessor.Value;
+    var canonical = seo.Absolute(Model.Path);
+    var image = seo.Absolute(seo.ShareImagePath);
+    var appId = seo.Absolute("/") + "#app";
+    var creator = ProjectCatalog.Creator;
+
+    // #region JSON-LD
+    var page = new Dictionary<string, object>
+    {
+        ["@type"] = Model.PageType,
+        ["name"] = Model.Title,
+        ["url"] = canonical,
+        ["description"] = Model.Description,
+        ["inLanguage"] = "vi",
+        ["isPartOf"] = new Dictionary<string, object> { ["@id"] = appId }
+    };
+    if (Model.DateModified is DateTime modified)
+    {
+        page["dateModified"] = modified.ToString("yyyy-MM-dd");
+    }
+
+    var application = new Dictionary<string, object>
+    {
+        ["@type"] = "WebApplication",
+        ["@id"] = appId,
+        ["name"] = seo.SiteName,
+        ["alternateName"] = "Mockview AI",
+        ["url"] = seo.Absolute("/"),
+        ["description"] = "Nền tảng luyện phỏng vấn IT bằng giọng nói với AI.",
+        ["applicationCategory"] = "EducationalApplication",
+        ["operatingSystem"] = "Web",
+        ["inLanguage"] = "vi",
+        ["image"] = image,
+        ["license"] = ProjectCatalog.LicenseUrl,
+        ["sameAs"] = new[] { ProjectCatalog.RepoUrl },
+        ["creator"] = new Dictionary<string, object>
+        {
+            ["@type"] = "Person",
+            ["@id"] = creator.Url.TrimEnd('/') + "/#person",
+            ["name"] = creator.Name,
+            ["alternateName"] = creator.Handle,
+            ["url"] = creator.Url.TrimEnd('/') + "/",
+            ["sameAs"] = new[] { "https://github.com/" + creator.Handle }
+        },
+        ["contributor"] = ProjectCatalog.Team.Where(m => m != creator).Select(m => new Dictionary<string, object>
+        {
+            ["@type"] = "Person",
+            ["name"] = m.Name,
+            ["url"] = m.Url
+        }).ToList()
+    };
+
+    var graph = new List<object> { page, application };
+    if (Model.Faq.Count > 0)
+    {
+        graph.Add(new Dictionary<string, object>
+        {
+            ["@type"] = "FAQPage",
+            ["mainEntity"] = Model.Faq.Select(f => new Dictionary<string, object>
+            {
+                ["@type"] = "Question",
+                ["name"] = f.Question,
+                ["acceptedAnswer"] = new Dictionary<string, object> { ["@type"] = "Answer", ["text"] = f.Answer }
+            }).ToList()
+        });
+    }
+    // Bộ mã hoá mặc định thoát cả < > & nên chuỗi không thể đóng thẻ script
+    var jsonLd = JsonSerializer.Serialize(new Dictionary<string, object> { ["@context"] = "https://schema.org", ["@graph"] = graph });
+    // #endregion
+}
+<title>@Model.Title</title>
+<meta name="description" content="@Model.Description" />
+<meta name="author" content="@creator.Name" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="@canonical" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="@seo.SiteName" />
+<meta property="og:locale" content="vi_VN" />
+<meta property="og:title" content="@Model.Title" />
+<meta property="og:description" content="@Model.Description" />
+<meta property="og:url" content="@canonical" />
+<meta property="og:image" content="@image" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="MockviewAI - Luyện phỏng vấn IT bằng giọng nói" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="@Model.Title" />
+<meta name="twitter:description" content="@Model.Description" />
+<meta name="twitter:image" content="@image" />
+<script type="application/ld+json">@Html.Raw(jsonLd)</script>

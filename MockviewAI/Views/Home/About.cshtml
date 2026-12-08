@@ -1,0 +1,199 @@
+@using MockviewAI.Models.ViewModels
+@using MockviewAI.Services.About
+@*
+    [ABOUT] Trang Về chúng tôi (HomeController.About), công khai.
+    Chữ và số liệu nằm ở Services/About/AboutContent.cs; thành viên, email, kho mã nguồn ở ProjectCatalog.cs.
+*@
+@{
+    Layout = null;
+    ViewData["PublicNav"] = "about";
+
+    var seoMeta = new SeoMetaViewModel
+    {
+        Title = AboutContent.Title,
+        Description = AboutContent.Description,
+        Path = "/Home/About",
+        PageType = "AboutPage",
+        DateModified = AboutContent.LastUpdated
+    };
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <partial name="Partials/_SeoHead" model="seoMeta" />
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/About.css" asp-append-version="true" />
+    <partial name="Partials/_ThemeHead" />
+</head>
+<body class="about public-layout">
+    <partial name="Partials/_PublicNavigation" />
+
+    <main id="noi-dung">
+        @* #region Mở đầu *@
+        <section class="about-hero" aria-labelledby="about-title">
+            <div class="about-hero__inner">
+                <div>
+                    <h1 id="about-title">Về MockviewAI</h1>
+                    <p class="about-hero__lead">
+                        MockviewAI là đồ án @AboutContent.Course của nhóm @AboutContent.TeamName.
+                        Chúng mình bắt đầu bằng việc hỏi sinh viên và người mới đi làm sợ điều gì nhất khi phỏng vấn,
+                        rồi xây công cụ luyện tập dựa trên chính những câu trả lời đó.
+                    </p>
+                </div>
+                <dl class="about-facts">
+                    <div><dt>Nhóm</dt><dd>@ProjectCatalog.Team.Count sinh viên</dd></div>
+                    <div><dt>Hướng dẫn</dt><dd>@AboutContent.Supervisor</dd></div>
+                    <div><dt>Bản thử nghiệm</dt><dd>@AboutContent.BetaDate</dd></div>
+                    <div><dt>Mã nguồn</dt><dd>Mở, giấy phép MIT</dd></div>
+                </dl>
+            </div>
+        </section>
+        @* #endregion *@
+
+        @* #region Khảo sát *@
+        <section class="about-section" aria-labelledby="survey-title">
+            <div class="about-section__head">
+                <h2 id="survey-title">Bắt đầu từ một khảo sát</h2>
+                <p>
+                    Khảo sát trực tuyến từ @AboutContent.SurveyPeriod với @AboutContent.RespondentTotal người trả lời,
+                    thuộc nhiều ngành khác nhau, cùng @AboutContent.ExpertInterviews buổi phỏng vấn chuyên gia.
+                </p>
+                <div class="about-respondents" aria-hidden="true">
+                    @foreach (var group in AboutContent.Respondents)
+                    {
+                        <span class="about-respondents__part about-respondents__part--@group.Modifier" style="flex: @group.Count"></span>
+                    }
+                </div>
+                <ul class="about-legend">
+                    @foreach (var group in AboutContent.Respondents)
+                    {
+                        <li><span class="about-legend__dot about-respondents__part--@group.Modifier" aria-hidden="true"></span>@group.Count @group.Label</li>
+                    }
+                </ul>
+            </div>
+
+            <div class="about-findings">
+                @foreach (var finding in AboutContent.Findings)
+                {
+                    <article class="about-card about-finding">
+                        <div>
+                            <p class="about-finding__statement">@finding.Statement</p>
+                            <div class="about-finding__meter">
+                                <strong>@finding.Percent%</strong>
+                                <span class="about-finding__bar" role="img" aria-label="@finding.Agree trên @finding.Total người đồng ý">
+                                    <span style="width: @finding.Percent%"></span>
+                                </span>
+                                <small>@finding.Agree/@finding.Total người</small>
+                            </div>
+                        </div>
+                        <span class="about-finding__arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                        <p class="about-finding__feature">
+                            <strong>@finding.FeatureTitle</strong>
+                            @finding.FeatureText
+                        </p>
+                    </article>
+                }
+            </div>
+            <p class="about-note">
+                Tỉ lệ là số người chọn mức 4 hoặc 5 trên thang 5 mức đồng ý.
+                @AboutContent.WouldUseAiPercent% cho biết sẽ dùng một ứng dụng luyện phỏng vấn với AI.
+            </p>
+        </section>
+        @* #endregion *@
+
+        @* #region Bản thử nghiệm V1 *@
+        <section class="about-section" aria-labelledby="beta-title">
+            <div class="about-section__head">
+                <h2 id="beta-title">Từ bản thử nghiệm đến bản hiện tại</h2>
+                <p>
+                    Bản V1 chạy tại @AboutContent.BetaHost. Người dùng thử trả lời khảo sát,
+                    và bản hiện tại được làm lại theo đúng những góp ý đó.
+                </p>
+            </div>
+            <div class="about-beta-stats">
+                <div class="about-card about-stat"><strong>@AboutContent.BetaRespondents</strong><span>người dùng thử V1 trả lời khảo sát</span></div>
+                <div class="about-card about-stat"><strong>@AboutContent.BetaLessAnxious/@AboutContent.BetaRespondents</strong><span>thấy bớt lo khi phỏng vấn sau khi luyện</span></div>
+                <div class="about-card about-stat"><strong>@AboutContent.BetaWantFollowUp/@AboutContent.BetaRespondents</strong><span>muốn AI hỏi tiếp, nâng cấp được chọn nhiều nhất</span></div>
+            </div>
+            <div class="about-card about-table-wrap">
+                <table class="about-table">
+                    <thead>
+                        <tr><th scope="col">Người dùng thử gặp</th><th scope="col">Đồng ý</th><th scope="col">Bản hiện tại xử lý</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in AboutContent.BetaFeedback)
+                        {
+                            <tr>
+                                <td>@row.Problem</td>
+                                <td class="about-table__count">@row.Agree/@AboutContent.BetaRespondents</td>
+                                <td class="about-table__solution">@row.Solution</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        @* #endregion *@
+
+        @* #region Nhóm phát triển *@
+        <section class="about-section" id="nhom-phat-trien" aria-labelledby="team-title">
+            <div class="about-section__head">
+                <h2 id="team-title">Nhóm phát triển</h2>
+                <p>Năm sinh viên cùng làm từ khảo sát, thiết kế đến lập trình và triển khai.</p>
+            </div>
+            <ul class="about-team">
+                @foreach (var member in ProjectCatalog.Team)
+                {
+                    <li class="about-card about-member">
+                        <img class="about-member__avatar" src="@member.AvatarUrl" alt="" width="64" height="64" loading="lazy" />
+                        <h3>@member.Name</h3>
+                        <span class="about-member__role@(ProjectCatalog.IsLeader(member) ? " is-leader" : "")">@member.Role</span>
+                        <a href="@member.Url" target="_blank" rel="noopener">@member.LinkLabel</a>
+                    </li>
+                }
+            </ul>
+        </section>
+        @* #endregion *@
+
+        @* #region Mã nguồn + liên hệ *@
+        <section class="about-section about-section--last" aria-label="Mã nguồn và liên hệ">
+            <div class="about-split">
+                <article class="about-card about-panel">
+                    <h2>Mã nguồn mở</h2>
+                    <p>Toàn bộ mã nguồn công khai trên GitHub theo giấy phép MIT. Bạn được xem, sao chép và sửa đổi, miễn là giữ nguyên thông báo bản quyền.</p>
+                    <ul class="about-stack" aria-label="Công nghệ chính">
+                        @foreach (var tech in AboutContent.TechStack)
+                        {
+                            <li>@tech</li>
+                        }
+                    </ul>
+                    <div>
+                        <a class="button button--secondary" href="@ProjectCatalog.RepoUrl" target="_blank" rel="noopener">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i> Xem dự án trên GitHub
+                        </a>
+                    </div>
+                </article>
+                <article class="about-card about-panel">
+                    <h2>Liên hệ</h2>
+                    <a class="about-contact" href="mailto:@ProjectCatalog.SupportEmail">
+                        <span class="about-contact__icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+                        <span><strong>@ProjectCatalog.SupportEmail</strong><small>Phản hồi trong 3–5 ngày làm việc.</small></span>
+                    </a>
+                    <a class="about-contact" href="@(ProjectCatalog.RepoUrl)/issues" target="_blank" rel="noopener">
+                        <span class="about-contact__icon" aria-hidden="true"><i class="fa-brands fa-github"></i></span>
+                        <span><strong>Báo lỗi trên GitHub</strong><small>Mở issue trong kho mã nguồn.</small></span>
+                    </a>
+                </article>
+            </div>
+        </section>
+        @* #endregion *@
+    </main>
+
+    <partial name="Partials/_AppFooter" />
+</body>
+</html>

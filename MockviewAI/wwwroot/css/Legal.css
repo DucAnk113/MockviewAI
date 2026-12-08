@@ -1,38 +1,7 @@
 ﻿/* MockviewAI | Trang pháp lý
    Dùng chung cho Views/Home/Terms.cshtml và Privacy.cshtml */
 
-/* #region Thanh khách (chưa đăng nhập) + thanh tiến độ đọc */
-.legal-guestbar {
-    position: sticky;
-    z-index: 100;
-    top: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 12px max(20px, calc((100% - 1180px) / 2));
-    border-bottom: 1px solid;
-}
-
-.legal-guestbar__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -.02em;
-}
-
-    .legal-guestbar__brand img {
-        width: 30px;
-        height: 30px;
-    }
-
-.legal-guestbar__actions {
-    display: flex;
-    gap: 8px;
-}
-
+/* #region Thanh tiến độ đọc (khách dùng Partials/_PublicNavigation) */
 .legal-progress {
     position: fixed;
     z-index: 200;
@@ -510,10 +479,6 @@
         padding: 22px 20px;
     }
 
-    .legal-guestbar__brand {
-        font-size: 16px;
-    }
-
     .legal-content {
         gap: 24px;
         padding: 22px 18px;
@@ -521,6 +486,11 @@
 
     .legal-section {
         scroll-margin-top: 20px; /* nav điện thoại nằm ở đáy */
+    }
+
+    /* Khách: thanh điều hướng công khai dính ở đầu trang (2 hàng trên điện thoại) */
+    .legal-guest .legal-section {
+        scroll-margin-top: 130px;
     }
 
         .legal-section + .legal-section {
@@ -565,7 +535,8 @@
 @media print {
     .app-nav,
     .app-footer,
-    .legal-guestbar,
+    .public-nav,
+    .public-skip,
     .legal-aside,
     .legal-progress,
     .legal-top,

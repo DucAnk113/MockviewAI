@@ -30,7 +30,8 @@ namespace MockviewAI.Services.Interviews
         private const int MaxAnswerLength = 2000;
 
         /// <summary>[QUESTION-BANK] Người dùng chọn 5..10 câu.</summary>
-        private const int MinQuestions = 5, MaxQuestions = 10;
+        /// <summary>Giới hạn số câu hỏi chính mỗi buổi (trang Tạo buổi và trang giới thiệu cùng đọc).</summary>
+        public const int MinQuestions = 5, MaxQuestions = 10;
 
         /// <summary>Mỗi buổi gọi AI chấm 1 lần -> giới hạn số buổi mới để không bị spam tốn tiền API.</summary>
         private const int MaxSessionsPerHour = 10;

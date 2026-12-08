@@ -1,0 +1,262 @@
+@using MockviewAI.Models.Ai
+@using MockviewAI.Models.ViewModels
+@using MockviewAI.Services.InterviewQuestions
+@using MockviewAI.Services.Interviews
+@using MockviewAI.Services.Seo
+@*
+    [SEO] Trang giới thiệu tại "/" cho khách chưa đăng nhập (HomeController.Root).
+    Số liệu đọc từ danh mục và hằng số thật; chữ nằm ở LandingContent để dùng chung với JSON-LD.
+*@
+@{
+    Layout = null;
+    ViewData["PublicNav"] = "landing";
+
+    var seoMeta = new SeoMetaViewModel
+    {
+        Title = LandingContent.Title,
+        Description = LandingContent.Description,
+        Path = "/",
+        Faq = LandingContent.Faq
+    };
+
+    var liveAnswerMinutes = InterviewModes.LiveMaxAnswerSeconds / 60;
+
+    // Nhãn xếp loại -> hậu tố class màu trong theme-shared.css
+    var labelModifiers = new Dictionary<string, string>
+    {
+        [AnswerCategory.Correct] = "correct",
+        [AnswerCategory.AlternativePath] = "partial",
+        [AnswerCategory.Special] = "special",
+        [AnswerCategory.Wrong] = "wrong"
+    };
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <partial name="Partials/_SeoHead" model="seoMeta" />
+    <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Landing.css" asp-append-version="true" />
+    <partial name="Partials/_ThemeHead" />
+</head>
+<body class="landing public-layout">
+    <partial name="Partials/_PublicNavigation" />
+
+    <main id="noi-dung">
+        @* #region Mở đầu: lời giới thiệu + ví dụ một lượt hỏi đáp *@
+        <section class="landing-hero" aria-labelledby="landing-title">
+            <div class="landing-hero__inner">
+                <div class="landing-hero__copy">
+                    <h1 id="landing-title">Luyện phỏng vấn IT bằng giọng nói, có người hỏi lại như buổi thật</h1>
+                    <p class="landing-hero__lead">
+                        Bạn trả lời qua micro. AI chép lại, sửa thuật ngữ bị nghe nhầm, nhận xét ngắn rồi hỏi sâu vào chính điều bạn vừa nói.
+                        Hết buổi, bạn biết từng câu mình làm tốt hay còn thiếu ở đâu.
+                    </p>
+                    <div class="landing-hero__actions">
+                        <a class="button button--primary button--icon" asp-controller="Auth" asp-action="Register">
+                            <span class="button__icon" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                            <span>Tạo tài khoản</span>
+                        </a>
+                        <a class="button button--secondary" asp-controller="Auth" asp-action="Login">Tôi đã có tài khoản</a>
+                    </div>
+                    <ul class="landing-facts" aria-label="Tóm tắt">
+                        <li><strong>@ItRoleCatalog.All.Count</strong> vị trí IT</li>
+                        <li><strong>@InterviewerCatalog.All.Count</strong> người phỏng vấn</li>
+                        <li><strong>@InterviewService.MinQuestions–@InterviewService.MaxQuestions</strong> câu mỗi buổi</li>
+                        <li>Tiếng Việt</li>
+                    </ul>
+                </div>
+
+                <figure class="landing-demo" aria-label="Ví dụ một lượt hỏi đáp">
+                    <div class="landing-turn">
+                        <span class="landing-avatar landing-avatar--nam" aria-hidden="true">N</span>
+                        <div>
+                            <p class="landing-turn__who">Nam, Tech Lead</p>
+                            <p class="landing-bubble">Bạn đã dùng async/await trong dự án nào? Kể cụ thể giúp mình.</p>
+                        </div>
+                    </div>
+                    <div class="landing-turn landing-turn--you">
+                        <div>
+                            <p class="landing-turn__who">Bạn</p>
+                            <div class="landing-bubble">
+                                Trong đồ án em viết API bằng
+                                <span class="landing-fix"><s>xi thăng</s> C#</span>,
+                                gọi ba dịch vụ cùng lúc bằng Task.WhenAll nên trang tải nhanh hơn khoảng một nửa.
+                                <p class="landing-fix-note"><i class="fa-solid fa-microphone" aria-hidden="true"></i> Đã sửa thuật ngữ từ bản ghi âm</p>
+                            </div>
+                        </div>
+                        <span class="landing-avatar landing-avatar--you" aria-hidden="true">B</span>
+                    </div>
+                    <p class="landing-comment"><strong>Nhận xét:</strong> Ví dụ cụ thể, có số liệu. Nên nói thêm cách bạn xử lý khi một lời gọi bị lỗi.</p>
+                    <div class="landing-turn">
+                        <span class="landing-avatar landing-avatar--nam" aria-hidden="true">N</span>
+                        <div>
+                            <p class="landing-turn__who">Nam, Tech Lead</p>
+                            <p class="landing-bubble"><span class="landing-followup">Hỏi tiếp</span> Nếu một trong ba lời gọi bị lỗi thì Task.WhenAll trả về gì, và bạn xử lý thế nào?</p>
+                        </div>
+                    </div>
+                </figure>
+            </div>
+        </section>
+        @* #endregion *@
+
+        @* #region Các bước của một buổi luyện *@
+        <section class="landing-section" id="cach-hoat-dong" aria-labelledby="how-title">
+            <div class="landing-section__head">
+                <h2 id="how-title">Một buổi luyện diễn ra thế nào</h2>
+                <p>Từ lúc chọn vị trí tới lúc xem kết quả của từng câu.</p>
+            </div>
+            <ol class="landing-steps">
+                <li class="landing-step">
+                    <span class="landing-step__number" aria-hidden="true">1</span>
+                    <h3>Chọn vị trí</h3>
+                    <p>Chọn 1 trong @ItRoleCatalog.All.Count vị trí. Có CV thì tải lên để câu hỏi bám theo dự án của bạn.</p>
+                </li>
+                <li class="landing-step">
+                    <span class="landing-step__number" aria-hidden="true">2</span>
+                    <h3>Chọn người hỏi</h3>
+                    <p>HR, Tech Lead hoặc Project Manager, cùng chế độ Luyện tập hay Thực chiến.</p>
+                </li>
+                <li class="landing-step">
+                    <span class="landing-step__number" aria-hidden="true">3</span>
+                    <h3>Trả lời bằng giọng nói</h3>
+                    <p>Mỗi câu có nhận xét ngắn. Trả lời còn thiếu ý thì người phỏng vấn hỏi tiếp.</p>
+                </li>
+                <li class="landing-step">
+                    <span class="landing-step__number" aria-hidden="true">4</span>
+                    <h3>Xem lại từng câu</h3>
+                    <p>Điểm nội dung, cách nói và nhận xét riêng cho từng câu trả lời.</p>
+                </li>
+            </ol>
+        </section>
+        @* #endregion *@
+
+        @* #region Người phỏng vấn *@
+        <section class="landing-section" id="nguoi-phong-van" aria-labelledby="people-title">
+            <div class="landing-section__head">
+                <h2 id="people-title">Ba người phỏng vấn, ba cách hỏi</h2>
+                <p>Mỗi người tập trung vào một phần khác nhau của buổi phỏng vấn thật.</p>
+            </div>
+            <div class="landing-people">
+                @foreach (var person in InterviewerCatalog.All)
+                {
+                    <article class="landing-card landing-person landing-person--@person.Key">
+                        <div class="landing-person__top">
+                            <span class="landing-avatar landing-avatar--@person.Key" aria-hidden="true">@(person.Name[0])</span>
+                            <div>
+                                <h3>@person.Name</h3>
+                                <p class="landing-person__role">@person.Role</p>
+                            </div>
+                        </div>
+                        <p>@person.Focus</p>
+                        @if (LandingContent.SampleQuestions.TryGetValue(person.Key, out var sample))
+                        {
+                            <p class="landing-person__sample"><span class="visually-hidden">Câu hỏi mẫu: </span>@sample</p>
+                        }
+                    </article>
+                }
+            </div>
+        </section>
+        @* #endregion *@
+
+        @* #region Hai chế độ *@
+        <section class="landing-section" aria-labelledby="mode-title">
+            <div class="landing-section__head">
+                <h2 id="mode-title">Tập dần hoặc thử như thật</h2>
+                <p>Chọn chế độ khi tạo buổi phỏng vấn.</p>
+            </div>
+            <div class="landing-modes">
+                <article class="landing-card landing-mode">
+                    <h3>@InterviewModes.DisplayName(InterviewModes.Practice) <span class="landing-mode__tag">Cho người mới</span></h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Ghi âm lại hoặc gõ phím nếu chưa tiện nói</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Xem và sửa văn bản trước khi gửi</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Nghe lại câu hỏi bao nhiêu lần cũng được</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Được nhắc một lần khi câu trả lời không rõ nghĩa</li>
+                    </ul>
+                </article>
+                <article class="landing-card landing-mode landing-mode--live">
+                    <h3>@InterviewModes.DisplayName(InterviewModes.Live) <span class="landing-mode__tag">Như buổi thật</span></h3>
+                    <ul>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> @InterviewModes.LiveThinkSeconds giây suy nghĩ rồi micro tự bật</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Tối đa @liveAnswerMinutes phút cho mỗi câu trả lời</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Chỉ nghe lại câu hỏi @InterviewModes.LiveMaxReplays lần, không gõ, không sửa</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Bỏ qua câu hỏi được tính là trả lời sai</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+        @* #endregion *@
+
+        @* #region Cách chấm điểm *@
+        <section class="landing-section" id="cham-diem" aria-labelledby="score-title">
+            <div class="landing-section__head">
+                <h2 id="score-title">Điểm được tính từ từng câu</h2>
+                <p>AI xếp loại từng câu trả lời trước, sau đó mới chấm nội dung và cách nói của cả buổi.</p>
+            </div>
+            <div class="landing-score">
+                <article class="landing-card landing-panel">
+                    <h3>Mỗi câu nhận một nhãn</h3>
+                    <dl class="landing-labels">
+                        @foreach (var category in AnswerCategory.All)
+                        {
+                            <div class="landing-labels__row">
+                                <dt class="landing-label landing-label--@(labelModifiers[category])">@AnswerCategory.DisplayName(category)</dt>
+                                <dd>@AnswerCategory.Description(category)</dd>
+                            </div>
+                        }
+                    </dl>
+                    <p>Nhãn cho biết cách bạn trả lời, không phải điểm của câu. Trả lời khác cách thông thường vẫn được tính là đúng.</p>
+                </article>
+                <article class="landing-card landing-panel">
+                    <h3>Điểm cả buổi trên 100</h3>
+                    <div class="landing-split" role="img" aria-label="60% nội dung, 40% cách nói">
+                        <span class="landing-split__content">Nội dung 60%</span>
+                        <span class="landing-split__delivery">Cách nói 40%</span>
+                    </div>
+                    <p>Nội dung gồm đúng trọng tâm, bố cục, ví dụ cụ thể và độ rõ ràng. Cách nói gồm âm lượng, tốc độ, ngữ điệu và từ đệm.</p>
+                    <p class="landing-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>Điểm và nhận xét do AI tạo, dùng để tham khảo khi luyện tập, không thay thế đánh giá của nhà tuyển dụng.</span></p>
+                </article>
+            </div>
+        </section>
+        @* #endregion *@
+
+        @* #region Câu hỏi thường gặp (cùng nguồn với JSON-LD FAQPage) *@
+        <section class="landing-section" id="hoi-dap" aria-labelledby="faq-title">
+            <div class="landing-section__head">
+                <h2 id="faq-title">Câu hỏi thường gặp</h2>
+            </div>
+            <div class="landing-faq">
+                @for (int i = 0; i < LandingContent.Faq.Count; i++)
+                {
+                    var item = LandingContent.Faq[i];
+                    <details class="landing-card landing-faq__item" open="@(i == 0)">
+                        <summary>@item.Question</summary>
+                        <p>@item.Answer</p>
+                    </details>
+                }
+            </div>
+        </section>
+        @* #endregion *@
+
+        @* #region Kêu gọi tạo tài khoản *@
+        <section class="landing-cta" aria-labelledby="cta-title">
+            <div class="landing-card landing-cta__box">
+                <h2 id="cta-title">Sẵn sàng thử buổi phỏng vấn đầu tiên?</h2>
+                <a class="button button--primary button--icon" asp-controller="Auth" asp-action="Register">
+                    <span class="button__icon" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                    <span>Tạo tài khoản</span>
+                </a>
+                <a class="button button--secondary" asp-controller="Auth" asp-action="Login">Đăng nhập</a>
+            </div>
+        </section>
+        @* #endregion *@
+    </main>
+
+    <partial name="Partials/_AppFooter" />
+</body>
+</html>

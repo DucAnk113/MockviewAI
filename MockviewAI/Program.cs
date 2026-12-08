@@ -32,6 +32,7 @@ using MockviewAI.Services.KeyManagement.ProviderExtensions;
 using MockviewAI.Services.Onboarding;
 using MockviewAI.Services.Profiles;
 using MockviewAI.Services.Security;
+using MockviewAI.Services.Seo;
 using MockviewAI.Services.SessionHistory;
 using MockviewAI.Services.Speech;
 using MockviewAI.Services.Speech.Implementations;
@@ -56,6 +57,7 @@ namespace MockviewAI
 
             builder.Services.AddControllersWithViews();
             builder.Services.AddAppSecurity(builder.Configuration);
+            builder.Services.AddSeo(builder.Configuration);
             AddRateLimits(builder.Services);
 
             var app = builder.Build();
@@ -277,7 +279,7 @@ namespace MockviewAI
         }
 
         /// <summary>
-        /// Thứ tự quan trọng: bắt lỗi -> proxy + header bảo mật -> HSTS -> routing -> xác thực -> phân quyền -> giới hạn tần suất.
+        /// Thứ tự quan trọng: bắt lỗi -> proxy + header bảo mật -> noindex trang riêng tư -> HSTS -> routing -> xác thực -> phân quyền -> giới hạn tần suất.
         /// HTTPS do Traefik (Dokploy) đảm nhận, app chỉ nghe HTTP nội bộ cổng 8080 nên không dùng UseHttpsRedirection.
         /// </summary>
         private static void ConfigurePipeline(WebApplication app)
@@ -286,6 +288,7 @@ namespace MockviewAI
             app.UseMiddleware<ErrorHandlingMiddleware>();
 
             app.UseAppSecurity();
+            app.UseSeoRobotsHeader();
             if (!app.Environment.IsDevelopment())
                 app.UseHsts();
 
@@ -297,7 +300,7 @@ namespace MockviewAI
             app.MapStaticAssets();
             app.MapControllerRoute(
                     name: "default",
-                    pattern: "{controller=Auth}/{action=Login}/{id?}")
+                    pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
         }
         #endregion

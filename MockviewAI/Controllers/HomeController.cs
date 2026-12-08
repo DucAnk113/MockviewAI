@@ -9,7 +9,7 @@ using MockviewAI.Services.SessionHistory;
 namespace MockviewAI.Controllers
 {
     /// <summary>
-    /// [HOME] Trang chủ, trang pháp lý, lịch sử luyện tập, xem lại hội thoại và góp ý.
+    /// [HOME] Trang giới thiệu, trang chủ, trang pháp lý, lịch sử luyện tập, xem lại hội thoại và góp ý.
     /// </summary>
     public class HomeController : Controller
     {
@@ -31,16 +31,32 @@ namespace MockviewAI.Controllers
         private string CurrentEmail => User.FindFirstValue(ClaimTypes.Email) ?? string.Empty;
 
         #region Trang chủ và trang pháp lý
+        /// <summary>
+        /// [SEO] Địa chỉ gốc "/": khách thấy trang giới thiệu (để Google có nội dung để index),
+        /// người đã đăng nhập thấy trang chủ như trước.
+        /// </summary>
+        [AllowAnonymous]
+        [HttpGet]
+        [Route("")]
+        public Task<IActionResult> Root() =>
+            User.Identity?.IsAuthenticated == true ? HomePageAsync() : Task.FromResult<IActionResult>(View("Landing"));
+
         /// <summary>Trang chủ: lời chào, thống kê nhanh và các buổi luyện gần nhất.</summary>
         [Authorize]
         [Route("Home")]
         [Route("Home/Index")]
-        [Route("")]
-        public async Task<IActionResult> Index()
+        public Task<IActionResult> Index() => HomePageAsync();
+
+        private async Task<IActionResult> HomePageAsync()
         {
             var recent = await _history.GetHistoryAsync(CurrentEmail, RecentSessionCount);
-            return View(recent);
+            return View(nameof(Index), recent);
         }
+
+        /// <summary>[ABOUT] Trang Về chúng tôi: khảo sát đầu vào, bản thử nghiệm V1, nhóm phát triển.</summary>
+        [AllowAnonymous]
+        [HttpGet]
+        public IActionResult About() => View();
 
         [AllowAnonymous]
         [HttpGet]

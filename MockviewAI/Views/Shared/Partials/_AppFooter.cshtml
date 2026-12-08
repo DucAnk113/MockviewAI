@@ -1,14 +1,39 @@
+@*
+    [FOOTER] Chân trang dùng chung.
+    - Người đã đăng nhập: Trang chủ, Góp ý, Về chúng tôi.
+    - Khách: chỉ các trang công khai, vì Trang chủ và Góp ý cần đăng nhập (bấm vào sẽ bị chuyển về Đăng nhập).
+*@
+@{
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+}
 <footer class="app-footer" aria-label="Thông tin website">
     <div class="app-footer__inner">
         <div class="app-footer__identity">
-            <a class="app-footer__brand" asp-controller="Home" asp-action="Index"
-               aria-label="MockviewAI - Trang chủ">Mockview<span>AI</span></a>
+            @if (isSignedIn)
+            {
+                <a class="app-footer__brand" asp-controller="Home" asp-action="Index" aria-label="MockviewAI - Trang chủ">Mockview<span>AI</span></a>
+            }
+            else
+            {
+                <a class="app-footer__brand" href="/" aria-label="MockviewAI - Trang giới thiệu">Mockview<span>AI</span></a>
+            }
             <p class="app-footer__description">Luyện phỏng vấn, tự tin tiến bước.</p>
         </div>
 
         <nav class="app-footer__links" aria-label="Liên kết cuối trang">
-            <a asp-controller="Home" asp-action="Index">Trang chủ</a>
-            <a asp-controller="Home" asp-action="Feedback">Góp ý</a>
+            @if (isSignedIn)
+            {
+                <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <a asp-controller="Home" asp-action="Feedback">Góp ý</a>
+                <a asp-controller="Home" asp-action="About">Về chúng tôi</a>
+            }
+            else
+            {
+                <a href="/">Giới thiệu</a>
+                <a asp-controller="Home" asp-action="About">Về chúng tôi</a>
+                <a asp-controller="Home" asp-action="Terms">Điều khoản</a>
+                <a asp-controller="Home" asp-action="Privacy">Quyền riêng tư</a>
+            }
         </nav>
 
         <p class="app-footer__copyright">&copy; @DateTime.Now.Year MockviewAI</p>

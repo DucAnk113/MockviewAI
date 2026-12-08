@@ -166,6 +166,19 @@
     border-radius: 50%;
     font-size: 15px;
 }
+
+/* Nút nhỏ (40px): vòng tròn 32px để vẫn hở 4px trên dưới như nút thường (46px - 38px) */
+.button--small.button--icon {
+    padding-left: 4px;
+    padding-right: 18px;
+}
+
+    .button--small .button__icon {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+    }
 /* #endregion */
 
 /* #region Thẻ dùng chung */
@@ -946,9 +959,156 @@ body.is-loading {
     min-width: 0;
 }
 
-/* Trang Auth không có thanh điều hướng dưới đáy */
-body.app-layout--auth {
+/* Trang Auth và trang công khai không có thanh điều hướng dưới đáy */
+body.app-layout--auth,
+body.public-layout {
     padding-bottom: 0;
+}
+/* #endregion */
+
+/* #region Thanh điều hướng trang công khai (Partials/_PublicNavigation) */
+.public-skip {
+    position: absolute;
+    z-index: 300;
+    top: 8px;
+    left: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    transform: translateY(-160%);
+}
+
+    .public-skip:focus {
+        transform: none;
+    }
+
+.public-nav {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+    border-bottom: 1px solid;
+    backdrop-filter: blur(8px);
+}
+
+.public-nav__inner {
+    display: flex;
+    max-width: 1180px;
+    min-height: 68px;
+    align-items: center;
+    gap: 28px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.public-nav__brand {
+    flex-shrink: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.public-nav__links {
+    display: flex;
+    flex-grow: 1;
+    gap: 6px;
+}
+
+.public-nav__short {
+    display: none;
+}
+
+.public-nav__link {
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.public-nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+    /* Nút đổi giao diện cùng cỡ với .button--small bên cạnh (mặc định của thanh app nhỏ hơn) */
+    .public-nav__actions .theme-toggle {
+        min-height: 40px;
+        padding-inline: 18px;
+        border-width: 1px;
+        font-size: 13px;
+        letter-spacing: 0;
+    }
+
+        .public-nav__actions .theme-toggle__state {
+            gap: 8px;
+        }
+
+/* Điện thoại: các liên kết xuống hàng dưới, cuộn ngang được */
+@media (max-width: 960px) {
+    .public-nav__inner {
+        flex-wrap: wrap;
+        gap: 0 12px;
+        padding: 0 16px;
+    }
+
+    .public-nav__links {
+        order: 3;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        padding-bottom: 10px;
+    }
+}
+
+/* Điện thoại: nhãn ngắn, nút gọn không icon, 4 mục chia đều một hàng, không phải vuốt ngang */
+@media (max-width: 640px) {
+    .public-nav__inner {
+        min-height: 0;
+        padding-top: 10px;
+    }
+
+    .public-nav__brand {
+        font-size: 18px;
+    }
+
+    .public-nav__actions {
+        gap: 6px;
+    }
+
+        .public-nav__actions .theme-toggle,
+        .public-nav__actions .button__icon {
+            display: none;
+        }
+
+        .public-nav__actions .button,
+        .public-nav__actions .button--small.button--icon {
+            min-height: 36px;
+            padding: 0 14px;
+            font-size: 13px;
+        }
+
+    .public-nav__links {
+        margin-top: 8px;
+    }
+
+    .public-nav__links {
+        justify-content: space-between;
+        gap: 4px;
+    }
+
+    .public-nav__link {
+        padding: 7px 9px;
+        font-size: 13px;
+    }
+
+    .public-nav__full {
+        display: none;
+    }
+
+    .public-nav__short {
+        display: inline;
+    }
 }
 /* #endregion */
 
@@ -1028,7 +1188,7 @@ body.app-layout--auth {
     }
 
     .app-footer__links {
-        gap: 18px;
+        gap: 8px 18px;
     }
 
         .app-footer__links a {
