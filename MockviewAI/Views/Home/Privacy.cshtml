@@ -17,6 +17,7 @@
         new { Id = "quyen", Title = "Quyền của bạn" },
         new { Id = "cookie", Title = "Cookie và bộ nhớ trình duyệt" },
         new { Id = "thay-doi", Title = "Thay đổi chính sách" },
+        new { Id = "nhom-phat-trien", Title = "Nhóm phát triển" },
         new { Id = "lien-he", Title = "Liên hệ" }
     };
 
@@ -27,6 +28,67 @@
         return Html.Raw($"<span class=\"legal-section__number\">{index + 1}</span>"
                       + $"<span>{System.Net.WebUtility.HtmlEncode(sections[index].Title)}</span>");
     }
+
+    // Nhóm phát triển (dùng biệt danh / tài khoản GitHub)
+    var team = new[]
+    {
+        new { Handle = "LoveKurumi1000", Name = "LoveKurumi1000", Role = "Trưởng nhóm", Url = "https://github.com/LoveKurumi1000" },
+        new { Handle = "LyraEverlyn", Name = "Lyra Everlyn", Role = "Thành viên", Url = "https://lyraeverlyn.github.io" },
+        new { Handle = "DucAnk113", Name = "DucAnk113", Role = "Thành viên", Url = "https://github.com/DucAnk113" },
+        new { Handle = "nguyenhaianh2006", Name = "nguyenhaianh2006", Role = "Thành viên", Url = "https://github.com/nguyenhaianh2006" },
+        new { Handle = "xhyzshiro", Name = "Shiro", Role = "Thành viên", Url = "https://github.com/xhyzshiro" }
+    };
+    var repoUrl = "https://github.com/LyraEverlyn/MockviewAI";
+
+    // Dữ liệu cấu trúc cho Google (schema.org)
+    var canonicalUrl = Url.Action("Privacy", "Home", null, "https", "mockviewai.com");
+    var lyra = new Dictionary<string, object>
+    {
+        ["@type"] = "Person",
+        ["@id"] = "https://lyraeverlyn.github.io/#person",
+        ["name"] = "Lyra Everlyn",
+        ["alternateName"] = "LyraEverlyn",
+        ["url"] = "https://lyraeverlyn.github.io/",
+        ["sameAs"] = new[] { "https://github.com/LyraEverlyn" }
+    };
+    var structuredData = new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@graph"] = new object[]
+        {
+            new Dictionary<string, object>
+            {
+                ["@type"] = "WebPage",
+                ["name"] = "Chính sách quyền riêng tư - MockviewAI",
+                ["url"] = canonicalUrl,
+                ["description"] = "MockviewAI thu thập dữ liệu gì, dùng để làm gì, chia sẻ với ai và bạn có những quyền gì đối với dữ liệu của mình.",
+                ["inLanguage"] = "vi",
+                ["dateModified"] = lastUpdated.ToString("yyyy-MM-dd"),
+                ["isPartOf"] = new Dictionary<string, object> { ["@id"] = "https://mockviewai.com/#app" }
+            },
+            new Dictionary<string, object>
+            {
+                ["@type"] = "WebApplication",
+                ["@id"] = "https://mockviewai.com/#app",
+                ["name"] = "MockviewAI",
+                ["alternateName"] = "Mockview AI",
+                ["url"] = "https://mockviewai.com/",
+                ["applicationCategory"] = "EducationalApplication",
+                ["description"] = "Nền tảng luyện phỏng vấn IT bằng giọng nói với AI.",
+                ["inLanguage"] = "vi",
+                ["license"] = "https://opensource.org/licenses/MIT",
+                ["sameAs"] = new[] { repoUrl },
+                ["creator"] = lyra,
+                ["contributor"] = team.Where(m => m.Handle != "LyraEverlyn").Select(m => new Dictionary<string, object>
+                {
+                    ["@type"] = "Person",
+                    ["name"] = m.Name,
+                    ["url"] = m.Url
+                }).ToArray()
+            }
+        }
+    };
+    var pageTitle = "Chính sách quyền riêng tư - MockviewAI";
 }
 
 <!DOCTYPE html>
@@ -36,6 +98,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="MockviewAI thu thập dữ liệu gì, dùng để làm gì, chia sẻ với ai và bạn có những quyền gì đối với dữ liệu của mình." />
     <title>Chính sách quyền riêng tư - MockviewAI</title>
+    <meta name="author" content="Lyra Everlyn" />
+    <link rel="canonical" href="@canonicalUrl" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MockviewAI" />
+    <meta property="og:title" content="@pageTitle" />
+    <meta property="og:url" content="@canonicalUrl" />
+    <meta property="og:locale" content="vi_VN" />
+    <script type="application/ld+json">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(structuredData))</script>
     <link rel="icon" type="image/x-icon" href="~/favicon.ico" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
@@ -118,8 +188,8 @@
 
                     <section id="gioi-thieu" class="legal-section" data-legal-section>
                         <h2 class="legal-section__title">@SectionTitle("gioi-thieu")</h2>
-                        <p>MockviewAI ("chúng tôi") là nền tảng luyện phỏng vấn kỹ thuật với AI, được phát triển trong một dự án nghiên cứu học thuật. Chính sách này áp dụng cho website mockviewai.com và các dịch vụ liên quan.</p>
-                        <p>Chính sách này đi kèm <a class="legal-link" href="/Terms">Điều khoản sử dụng</a>. Khi tạo tài khoản hoặc sử dụng dịch vụ, bạn xác nhận đã đọc cả hai văn bản.</p>
+                        <p>MockviewAI ("chúng tôi") là nền tảng luyện phỏng vấn kỹ thuật với AI, được phát triển trong một dự án nghiên cứu học thuật gồm 5 thành viên (xem <a class="legal-link" href="#nhom-phat-trien">Nhóm phát triển</a>). Chính sách này áp dụng cho website mockviewai.com và các dịch vụ liên quan.</p>
+                        <p>Chính sách này đi kèm <a class="legal-link" asp-controller="Home" asp-action="Terms">Điều khoản sử dụng</a>. Khi tạo tài khoản hoặc sử dụng dịch vụ, bạn xác nhận đã đọc cả hai văn bản.</p>
                     </section>
 
                     <section id="thu-thap" class="legal-section" data-legal-section>
@@ -245,6 +315,26 @@
                     <section id="thay-doi" class="legal-section" data-legal-section>
                         <h2 class="legal-section__title">@SectionTitle("thay-doi")</h2>
                         <p>Chính sách có thể được cập nhật khi tính năng hoặc quy định pháp luật thay đổi. Ngày cập nhật gần nhất luôn hiển thị ở đầu trang. Khi có thay đổi quan trọng, chúng tôi sẽ thông báo qua email hoặc ngay trên ứng dụng.</p>
+                    </section>
+
+                    <section id="nhom-phat-trien" class="legal-section" data-legal-section>
+                        <h2 class="legal-section__title">@SectionTitle("nhom-phat-trien")</h2>
+                        <p>MockviewAI được xây dựng bởi một nhóm sinh viên trong khuôn khổ đồ án học thuật, gồm các thành viên dưới đây.</p>
+                        <div class="legal-grid legal-grid--3">
+                            @foreach (var m in team)
+                            {
+                                <div class="legal-card">
+                                    <img src="https://github.com/@(m.Handle).png?size=96" alt="Ảnh đại diện của @m.Name" width="48" height="48" loading="lazy" style="width:48px;height:48px;border-radius:50%;object-fit:cover" />
+                                    <strong>@m.Name</strong>
+                                    <p>@m.Role · <a class="legal-link" href="@m.Url" target="_blank" rel="noopener">@(m.Handle == "LyraEverlyn" ? "lyraeverlyn.github.io" : "@" + m.Handle)</a></p>
+                                </div>
+                            }
+                        </div>
+                        <div class="legal-actions">
+                            <a class="button button--secondary" href="@repoUrl" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i> Xem dự án trên GitHub
+                            </a>
+                        </div>
                     </section>
 
                     <section id="lien-he" class="legal-section" data-legal-section>
