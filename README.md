@@ -1,3 +1,6 @@
+> 📦 Đây là nhánh **`landing-page`** của repo MockviewAI: website giới thiệu và trang nghiên cứu Unit 16.
+> Sản phẩm chính (ứng dụng luyện phỏng vấn bằng ASP.NET Core) nằm ở nhánh [`main`](../../tree/main) · 🌐 [mockviewai.com](https://mockviewai.com)
+
 # MockViewAI — Chuẩn bị phỏng vấn dựa trên số liệu
 
 Dự án học tập của **nhóm Ngũ Hổ Tướng** (Trần Minh Quang – Kurumi và nhóm), khóa **Vibecode (MindX)**, kết hợp nghiên cứu Unit 16 (BTEC FPT Hà Nội).
